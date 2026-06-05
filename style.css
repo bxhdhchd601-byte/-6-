@@ -1,0 +1,331 @@
+/* Яндекс Сары-Кара Стили */
+:root {
+    --yellow: #FCE000;
+    --yellow-hover: #E5CC00;
+    --black: #111111;
+    --dark-gray: #1E1E1E;
+    --light-gray: #2A2A2A;
+    --text-white: #FFFFFF;
+    --text-muted: #AAAAAA;
+    --border: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--black);
+    color: var(--text-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка */
+.header {
+    background-color: var(--dark-gray);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--yellow);
+    font-size: 24px;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+/* Навигация өтмөктөрү (Tabs) */
+.nav-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-tab-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-white);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.nav-tab-btn.active {
+    background-color: var(--yellow);
+    color: var(--black);
+    border-color: var(--yellow);
+}
+
+/* Негизги макет (Двухколоночный) */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+    padding: 30px 20px;
+}
+
+@media (max-width: 900px) {
+    .main-layout { grid-template-columns: 1fr; }
+}
+
+/* Панелдер */
+.role-panel {
+    display: none;
+    background: var(--dark-gray);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.role-panel.active {
+    display: block;
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-white);
+}
+
+/* Формалар жана Киргизүү талаалары */
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+input, select {
+    flex: 1;
+    background-color: var(--light-gray);
+    border: 1px solid var(--border);
+    color: var(--text-white);
+    padding: 12px 16px;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: var(--yellow);
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* Баскычтар */
+.btn-yellow {
+    background-color: var(--yellow);
+    color: var(--black);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-yellow:hover {
+    background-color: var(--yellow-hover);
+}
+
+.filter-group {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filter-btn.active {
+    background: var(--text-white);
+    color: var(--black);
+    border-color: var(--text-white);
+}
+
+/* Карта кутусу */
+.map-box {
+    background: var(--dark-gray);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 16px;
+}
+
+.map-box h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+#map {
+    height: 250px;
+    border-radius: 10px;
+    background: #242424;
+}
+
+/* Жарыялардын тизмеси жана Карточкасы */
+.rides-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ride-card {
+    background: var(--dark-gray);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+
+.ride-card:hover {
+    transform: translateY(-2px);
+    border-color: #444;
+}
+
+/* Карточканын ичи */
+.card-body {
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+}
+
+@media (max-width: 500px) {
+    .card-body { flex-direction: column; }
+}
+
+.car-photo-container {
+    width: 140px;
+    height: 100px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--light-gray);
+    flex-shrink: 0;
+}
+
+.car-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-details {
+    flex: 1;
+}
+
+.card-main-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.card-route {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.card-price {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--yellow);
+}
+
+.tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.tag-попутка { background: rgba(252, 224, 0, 0.15); color: var(--yellow); }
+.tag-такси { background: #ffffff; color: #000000; }
+
+.info-line {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.info-line strong {
+    color: var(--text-white);
+}
+
+/* Орундар схемасы (Аэропорт стили) */
+.seats-layout {
+    background: var(--light-gray);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+}
+
+.seats-grid {
+    display: flex;
+    gap: 6px;
+}
+
+.seat-box {
+    width: 28px;
+    height: 30px;
+    border: 2px solid var(--yellow);
+    color: var(--yellow);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    user-select: none;
+}
+
+.seat-box.owner-mode {
+    cursor: pointer;
+}
+
+.seat-box.busy {
+    background: #333;
+    border-color: #444;
+    color: #666;
+}

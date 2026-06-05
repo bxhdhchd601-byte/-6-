@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЖОЛДОШ — Шаарлар аралык такси жана попутка</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Карта үчүн Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">ЖОЛДОШ</a>
+            <div class="nav-tabs">
+                <button id="tab-passenger-btn" class="nav-tab-btn active" onclick="switchRole('passenger')">Пассажир бөлүмү</button>
+                <button id="tab-driver-btn" class="nav-tab-btn" onclick="switchRole('driver')">Айдоочу бөлүмү</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        
+        <!-- Сол тарап: Башкаруу панели -->
+        <div class="panel-column">
+            
+            <!-- ПАССАЖИРДИН ПАНЕЛИ -->
+            <div id="passenger-panel" class="role-panel active">
+                <h2>Кайсыл жакка барасыз?</h2>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Шаарды жазыңыз (Бишкек, Ош, Жалал-Абад)...">
+                    <button id="search-btn" class="btn-yellow">Издөө</button>
+                </div>
+                <!-- Фильтрлер onclick аркылуу катасыз иштөөгө өткөрүлдү -->
+                <div class="filter-group">
+                    <button class="filter-btn active" onclick="switchFilter('all', this)">Бардыгы</button>
+                    <button class="filter-btn" onclick="switchFilter('попутка', this)">🚗 Профи Попутка</button>
+                    <button class="filter-btn" onclick="switchFilter('такси', this)">🚖 Кадимки Такси</button>
+                </div>
+            </div>
+
+            <!-- АЙДОOЧУНУН ПАНЕЛИ -->
+            <div id="driver-panel" class="role-panel">
+                <h2>Жаңы рейс кошуу (Жарыя)</h2>
+                <form id="add-ride-form">
+                    <div class="form-row">
+                        <input type="text" id="driver-name" placeholder="Атыңыз" required>
+                        <input type="tel" id="driver-phone" placeholder="Телефон номериңиз" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="route-from" placeholder="Кайдан (мис: Бишкек)" required>
+                        <input type="text" id="route-to" placeholder="Кайда (мис: Ош)" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="car-model" placeholder="Машинанын маркасы (Camry 70)" required>
+                        <input type="text" id="car-number" placeholder="Машинанын номери (01KG777AAA)" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="number" id="ride-price" placeholder="Жолкире баасы (Сом)" required>
+                        <!-- Дата жана убакыт бир сапка кооздолду -->
+                        <div style="flex: 1; display: flex; gap: 5px;">
+                            <input type="date" id="departure-date" required>
+                            <input type="time" id="departure-time" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <select id="ride-type" required>
+                            <option value="попутка">Профессионалдык Попутка</option>
+                            <option value="такси">Кадимки Такси</option>
+                        </select>
+                        <select id="car-seats" required>
+                            <option value="4">4 орундуу</option>
+                            <option value="7">7 орундуу (Минивэн)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="car-img" placeholder="Машинанын сүрөтүнүн шилтемеси (URL)">
+                    </div>
+                    <button type="submit" class="btn-yellow" style="width: 100%;">Жарыяны сайтка чыгаруу</button>
+                </form>
+            </div>
+
+            <!-- КАРТА БЛОГУ -->
+            <div class="map-box">
+                <h3>Маршрут картасы</h3>
+                <div id="map"></div>
+            </div>
+        </div>
+
+        <!-- Оң тарап: Жарыялардын тизмеси -->
+        <div class="listings-column">
+            <h2>Активдүү айдоочулар</h2>
+            <div id="rides-list" class="rides-list">
+                <!-- Жарыялар ушул жерге рендер болот -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Картанын скрипттери -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
