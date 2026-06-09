@@ -10,6 +10,38 @@
     --border: #333333;
 }
 
+body.theme-light {
+    --yellow: #F2A400;
+    --yellow-hover: #d28b00;
+    --black: #FFFFFF;
+    --dark-gray: #F4F5F7;
+    --light-gray: #FFFFFF;
+    --text-white: #111111;
+    --text-muted: #555555;
+    --border: #DDDDDD;
+}
+
+/* ДОБАВЛЕНИЕ АНИМАЦИИ: Эффект для карточки авторизации при входе */
+.auth-success-animate {
+    animation: loginGlow 1s ease-in-out;
+}
+
+@keyframes loginGlow {
+    0% { transform: scale(1); box-shadow: 0 0 0 rgba(252, 224, 0, 0); }
+    50% { transform: scale(1.02); box-shadow: 0 0 15px rgba(252, 224, 0, 0.5); border-color: var(--yellow); }
+    100% { transform: scale(1); box-shadow: 0 0 0 rgba(252, 224, 0, 0); }
+}
+
+/* ДОБАВЛЕНИЕ АНИМАЦИИ: Вылетание новой карточки водителя снизу вверх */
+.new-ride-animate {
+    animation: slideInUp 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes slideInUp {
+    0% { opacity: 0; transform: translateY(30px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -46,6 +78,48 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-switch {
+    display: flex;
+    gap: 6px;
+}
+
+.theme-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--light-gray);
+    color: var(--text-white);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+}
+
+.theme-btn.active,
+.theme-btn:hover {
+    background: var(--yellow);
+    color: var(--black);
+    border-color: var(--yellow);
+}
+
+.header-actions select {
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    color: var(--text-white);
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
 }
 
 .logo {
@@ -92,6 +166,58 @@ body {
 }
 
 /* Панелдер */
+.auth-card {
+    background: var(--dark-gray);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.auth-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.auth-status {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+.auth-form-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.auth-tab-btn {
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+}
+.auth-tab-btn.active {
+    background: var(--text-white);
+    color: var(--black);
+    border-color: var(--text-white);
+}
+.auth-forms {
+    display: grid;
+    gap: 10px;
+}
+.auth-form {
+    display: none;
+    gap: 10px;
+    flex-direction: column;
+}
+.auth-form.active {
+    display: flex;
+}
+.auth-form input {
+    width: 100%;
+}
 .role-panel {
     display: none;
     background: var(--dark-gray);
@@ -231,6 +357,35 @@ input:focus, select:focus {
     .card-body { flex-direction: column; }
 }
 
+.card-driver {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.driver-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--yellow);
+    background: var(--light-gray);
+}
+
+.driver-avatar-fallback {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid var(--yellow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: #222;
+    color: var(--yellow);
+}
+
 .car-photo-container {
     width: 140px;
     height: 100px;
@@ -249,6 +404,7 @@ input:focus, select:focus {
 .card-details {
     flex: 1;
 }
+
 
 .card-main-info {
     display: flex;
@@ -275,11 +431,108 @@ input:focus, select:focus {
     padding: 3px 8px;
     border-radius: 4px;
     text-transform: uppercase;
+}
+
+.tag-minivan { background: rgba(252, 224, 0, 0.15); color: var(--yellow); }
+.tag-sedan { background: #ffffff; color: #000000; }
+
+/* ДОБАВЛЕНИЕ СТИЛЕЙ: Красивое выравнивание блока звёзд и селектора рейтинга */
+.rating-display-container {
+    display: inline-flex;
+    align-items: center;
+}
+
+.rating-vote-box select {
+    background-color: var(--light-gray);
+    border: 1px solid var(--border);
+    color: var(--text-white);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+}
+
+.rating-vote-box select:focus {
+    border-color: var(--yellow);
+}
+
+.card-driver {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 10px;
 }
 
-.tag-попутка { background: rgba(252, 224, 0, 0.15); color: var(--yellow); }
-.tag-такси { background: #ffffff; color: #000000; }
+.contact-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.contact-btn {
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    color: var(--text-white);
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s;
+}
+
+.contact-green {
+    background: #0f9d58;
+    border-color: #0f9d58;
+    color: #fff;
+}
+
+.contact-btn:hover {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s;
+}
+
+.secondary-btn:hover {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.checkbox-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.checkbox-group input {
+    width: auto;
+    margin: 0;
+}
 
 .info-line {
     font-size: 14px;

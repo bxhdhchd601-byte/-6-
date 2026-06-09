@@ -5,18 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ЖОЛДОШ — Шаарлар аралык такси жана попутка</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Карта үчүн Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
 
     <!-- Шапка -->
     <header class="header">
         <div class="container header-container">
-            <a href="#" class="logo">ЖОЛДОШ</a>
+            <a href="#" class="logo" id="logo-text">ЖОЛДОШ</a>
             <div class="nav-tabs">
                 <button id="tab-passenger-btn" class="nav-tab-btn active" onclick="switchRole('passenger')">Пассажир бөлүмү</button>
                 <button id="tab-driver-btn" class="nav-tab-btn" onclick="switchRole('driver')">Айдоочу бөлүмү</button>
+            </div>
+            <div class="header-actions">
+                <div class="theme-switch">
+                    <button id="theme-light-btn" class="theme-btn" type="button" onclick="switchTheme('light')">☀️</button>
+                    <button id="theme-dark-btn" class="theme-btn active" type="button" onclick="switchTheme('dark')">🌙</button>
+                </div>
+                <select id="language-select" onchange="switchLanguage(this.value)">
+                    <option value="ky">Кыргызча</option>
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                </select>
             </div>
         </div>
     </header>
@@ -25,25 +34,49 @@
         
         <!-- Сол тарап: Башкаруу панели -->
         <div class="panel-column">
-            
+            <!-- Блок авторизации -->
+            <div class="auth-card" id="auth-card">
+                <div class="auth-header">
+                    <div id="auth-status">Войдите или зарегистрируйтесь</div>
+                    <button type="button" id="logout-btn" class="secondary-btn" onclick="logoutUser()" style="display:none;">Выйти</button>
+                </div>
+                <div class="auth-form-tabs">
+                    <button type="button" id="auth-register-tab" class="auth-tab-btn active" onclick="switchAuthMode('register')">Регистрация</button>
+                    <button type="button" id="auth-login-tab" class="auth-tab-btn" onclick="switchAuthMode('login')">У меня есть акк</button>
+                </div>
+                <div class="auth-forms">
+                    <form id="register-form" class="auth-form active" onsubmit="registerUser(event)">
+                        <input type="text" id="auth-register-name" placeholder="Имя и фамилия" required>
+                        <input type="email" id="auth-register-email" placeholder="Email" required>
+                        <input type="password" id="auth-register-password" placeholder="Пароль" required>
+                        <input type="tel" id="auth-register-phone" placeholder="Телефон (опционально)">
+                        <button type="submit" class="btn-yellow">Зарегистрироваться</button>
+                    </form>
+                    <form id="login-form" class="auth-form" onsubmit="loginUser(event)">
+                        <input type="email" id="auth-login-email" placeholder="Email" required>
+                        <input type="password" id="auth-login-password" placeholder="Пароль" required>
+                        <button type="submit" class="btn-yellow">Войти</button>
+                    </form>
+                </div>
+            </div>
+
             <!-- ПАССАЖИРДИН ПАНЕЛИ -->
             <div id="passenger-panel" class="role-panel active">
-                <h2>Кайсыл жакка барасыз?</h2>
+                <h2 id="passenger-title">Кайсыл жакка барасыз?</h2>
                 <div class="search-box">
                     <input type="text" id="search-input" placeholder="Шаарды жазыңыз (Бишкек, Ош, Жалал-Абад)...">
                     <button id="search-btn" class="btn-yellow">Издөө</button>
                 </div>
-                <!-- Фильтрлер onclick аркылуу катасыз иштөөгө өткөрүлдү -->
                 <div class="filter-group">
-                    <button class="filter-btn active" onclick="switchFilter('all', this)">Бардыгы</button>
-                    <button class="filter-btn" onclick="switchFilter('попутка', this)">🚗 Профи Попутка</button>
-                    <button class="filter-btn" onclick="switchFilter('такси', this)">🚖 Кадимки Такси</button>
+                    <button id="filter-all-btn" class="filter-btn active" onclick="switchFilter('all', this)">Бардыгы</button>
+                    <button id="filter-poputka-btn" class="filter-btn" onclick="switchFilter('minivan', this)">🚗 Минивэн</button>
+                    <button id="filter-taxi-btn" class="filter-btn" onclick="switchFilter('sedan', this)">🚖 Легковая</button>
                 </div>
             </div>
 
             <!-- АЙДОOЧУНУН ПАНЕЛИ -->
             <div id="driver-panel" class="role-panel">
-                <h2>Жаңы рейс кошуу (Жарыя)</h2>
+                <h2 id="driver-title">Жаңы рейс кошуу (Жарыя)</h2>
                 <form id="add-ride-form">
                     <div class="form-row">
                         <input type="text" id="driver-name" placeholder="Атыңыз" required>
@@ -59,7 +92,6 @@
                     </div>
                     <div class="form-row">
                         <input type="number" id="ride-price" placeholder="Жолкире баасы (Сом)" required>
-                        <!-- Дата жана убакыт бир сапка кооздолду -->
                         <div style="flex: 1; display: flex; gap: 5px;">
                             <input type="date" id="departure-date" required>
                             <input type="time" id="departure-time" required>
@@ -67,39 +99,46 @@
                     </div>
                     <div class="form-row">
                         <select id="ride-type" required>
-                            <option value="попутка">Профессионалдык Попутка</option>
-                            <option value="такси">Кадимки Такси</option>
+                            <option value="minivan">Минивэн</option>
+                            <option value="sedan">Легковая</option>
                         </select>
-                        <select id="car-seats" required>
+                        <select id="car-seats-count" required>
                             <option value="4">4 орундуу</option>
-                            <option value="7">7 орундуу (Минивэн)</option>
+                            <option value="7">7 орундуу</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <input type="text" id="car-img" placeholder="Машинанын сүрөтүнүн шилтемеси (URL)">
+                    <div class="form-row">
+                        <input type="text" id="pickup-note" placeholder="Жөнөө, чогулуу же маршрут жөнүндө маалымат" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="pickup-coords" placeholder="Шаар ичиндеги дарек (мис: Ала-Тоо аянты)" required>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="seat-front" checked> <span id="seat-front-label">Переднее сиденье</span></label>
+                        <label><input type="checkbox" id="seat-middle" checked> <span id="seat-middle-label">Средний ряд</span></label>
+                        <label><input type="checkbox" id="seat-rear" checked> <span id="seat-rear-label">Задний ряд (3 места)</span></label>
+                    </div>
+                    <div class="checkbox-group comfort-group">
+                        <label><input type="checkbox" id="ride-animals"> <span id="ride-animals-label">Можно с животными</span></label>
+                        <label><input type="checkbox" id="ride-luggage"> <span id="ride-luggage-label">Есть место в багажнике</span></label>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="driver-avatar" placeholder="Сүрөт / аватар (URL)">
                     </div>
                     <button type="submit" class="btn-yellow" style="width: 100%;">Жарыяны сайтка чыгаруу</button>
                 </form>
-            </div>
-
-            <!-- КАРТА БЛОГУ -->
-            <div class="map-box">
-                <h3>Маршрут картасы</h3>
-                <div id="map"></div>
             </div>
         </div>
 
         <!-- Оң тарап: Жарыялардын тизмеси -->
         <div class="listings-column">
-            <h2>Активдүү айдоочулар</h2>
+            <h2 id="list-title">Активдүү айдоочулар</h2>
             <div id="rides-list" class="rides-list">
                 <!-- Жарыялар ушул жерге рендер болот -->
             </div>
         </div>
     </main>
 
-    <!-- Картанын скрипттери -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
